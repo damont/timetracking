@@ -1,0 +1,11 @@
+**/__pycache__/
+**/*.pyc
+.venv/
+.pytest_cache/
+.git/
+.env
+frontend/node_modules/
+frontend/dist/
+node_modules/
+*.drawio
+README.md

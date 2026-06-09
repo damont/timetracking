@@ -1,0 +1,48 @@
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="timetracking-schema" id="timetracking-schema">
+    <mxGraphModel dx="800" dy="600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- User document -->
+        <mxCell id="user" value="User&#10;(collection: users)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=1;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="240" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="user-f1" value="id: PydanticObjectId (PK)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="user"><mxGeometry y="40" width="240" height="22" as="geometry" /></mxCell>
+        <mxCell id="user-f2" value="email: str (unique, indexed)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="user"><mxGeometry y="62" width="240" height="22" as="geometry" /></mxCell>
+        <mxCell id="user-f3" value="display_name: str" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="user"><mxGeometry y="84" width="240" height="22" as="geometry" /></mxCell>
+        <mxCell id="user-f4" value="hashed_password: str" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="user"><mxGeometry y="106" width="240" height="22" as="geometry" /></mxCell>
+        <mxCell id="user-f5" value="is_active: bool" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="user"><mxGeometry y="128" width="240" height="22" as="geometry" /></mxCell>
+        <mxCell id="user-f6" value="created_at / updated_at: datetime" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="user"><mxGeometry y="150" width="240" height="22" as="geometry" /></mxCell>
+
+        <!-- TimeEntry document -->
+        <mxCell id="entry" value="TimeEntry&#10;(collection: time_entries)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=1;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="480" y="60" width="280" height="240" as="geometry" />
+        </mxCell>
+        <mxCell id="entry-f1" value="id: PydanticObjectId (PK)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="entry"><mxGeometry y="40" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="entry-f2" value="user_id: str (indexed) → User.id" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="entry"><mxGeometry y="62" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="entry-f3" value="date: str (YYYY-MM-DD, indexed)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="entry"><mxGeometry y="84" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="entry-f4" value="start_minutes: int (multiple of 30)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="entry"><mxGeometry y="106" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="entry-f5" value="duration_minutes: int (multiple of 30)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="entry"><mxGeometry y="128" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="entry-f6" value="title: str" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="entry"><mxGeometry y="150" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="entry-f7" value="description: str (optional)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="entry"><mxGeometry y="172" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="entry-f8" value="created_at / updated_at: datetime" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="entry"><mxGeometry y="194" width="280" height="22" as="geometry" /></mxCell>
+
+        <!-- PasswordResetToken document -->
+        <mxCell id="prt" value="PasswordResetToken&#10;(collection: password_reset_tokens)" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;collapsible=1;swimlaneFillColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="60" y="340" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="prt-f1" value="id: PydanticObjectId (PK)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="prt"><mxGeometry y="40" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="prt-f2" value="token: str (unique, indexed)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="prt"><mxGeometry y="62" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="prt-f3" value="user_id: str (indexed) → User.id" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="prt"><mxGeometry y="84" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="prt-f4" value="expires_at: datetime" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="prt"><mxGeometry y="106" width="280" height="22" as="geometry" /></mxCell>
+        <mxCell id="prt-f5" value="used_at: datetime (optional)" style="text;align=left;verticalAlign=middle;spacingLeft=8;" vertex="1" parent="prt"><mxGeometry y="128" width="280" height="22" as="geometry" /></mxCell>
+
+        <!-- Relationships -->
+        <mxCell id="rel1" value="1 : N" style="endArrow=open;html=1;startArrow=none;" edge="1" parent="1" source="user" target="entry"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="rel2" value="1 : N" style="endArrow=open;html=1;startArrow=none;" edge="1" parent="1" source="user" target="prt"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
